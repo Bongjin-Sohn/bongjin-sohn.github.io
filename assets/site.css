@@ -296,6 +296,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   border-inline-start: 1px solid #d7cbd0;
   color: var(--muted);
   font-size: .875rem;
+  font-weight: 650;
   white-space: nowrap;
 }
 .reference-link {
