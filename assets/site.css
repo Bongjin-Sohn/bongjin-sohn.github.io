@@ -347,7 +347,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   color: var(--muted);
   font-size: .9375rem;
 }
-.footer-name {
+.footer-affiliation {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
