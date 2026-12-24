@@ -172,7 +172,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .profile-layout {
   display: grid;
   grid-template-areas: "about profile";
-  grid-template-columns: minmax(0, 1fr) clamp(14rem, 23vw, 15.5rem);
+  grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 23vw, 16rem);
   align-items: start;
   gap: clamp(2rem, 6vw, 5rem);
 }
@@ -182,8 +182,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   inline-size: 100%;
   border-radius: .3rem;
 }
-.profile-details,
-.profile-links {
+.profile-details {
   color: var(--muted);
   font-size: .9375rem;
   line-height: 1.55;
@@ -201,47 +200,23 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   display: inline-block;
   max-inline-size: 100%;
 }
+.profile-location { font-size: .875rem; }
 .profile-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: .15rem .8rem;
-  margin-top: .75rem;
+  justify-content: space-between;
+  gap: .3rem;
+  max-inline-size: 15rem;
+  margin-block-start: .1rem;
   padding: 0;
   list-style: none;
+  font-size: .875rem;
 }
-.profile-links li, .profile-links a {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-}
-.profile-links li:first-child { flex-basis: 100%; }
-.profile-links a { min-block-size: 2rem; }
-.profile-icon {
+.profile-links a {
   display: inline-flex;
-  flex: none;
-  width: 1rem;
-  height: 1rem;
   align-items: center;
-  justify-content: center;
-  line-height: 1;
+  min-block-size: 2rem;
+  white-space: nowrap;
 }
-.location-icon::before {
-  content: "";
-  width: .58rem;
-  height: .58rem;
-  border: 2px solid var(--muted);
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-}
-.email-icon { color: var(--muted); font-size: .95rem; }
-.linkedin-icon, .orcid-icon, .scholar-icon {
-  color: #fff;
-  background: var(--muted);
-  border-radius: 2px;
-  font-size: .68rem;
-  font-weight: 700;
-}
-.orcid-icon { border-radius: 50%; }
 
 .identity-name {
   display: flex;
@@ -256,13 +231,17 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-weight: 400;
 }
 .identity-portrait { display: none; }
-.name-ko,
-.journal-ko {
+.name-ko {
   font-family: "Malgun Gothic", "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--muted);
+  font-size: 1.0625rem;
 }
-.name-ko { color: var(--muted); font-size: 1.0625rem; }
 .journal-ko,
 .citation-details { white-space: nowrap; }
+.journal-ko {
+  font-family: "Source Sans 3", "Malgun Gothic", "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: .94em;
+}
 .about-copy {
   max-width: 66ch;
   margin-top: clamp(1rem, 2vw, 1.5rem);
@@ -294,7 +273,12 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .project-item > p {
   max-width: var(--reading-width);
 }
-.publication > .journal-citation { max-width: none; }
+.publication > .journal-citation {
+  max-width: none;
+  color: var(--muted);
+  font-size: .975rem;
+  line-height: 1.55;
+}
 .page-layout > .content-section + .content-section,
 .page-layout > .project-group + .project-group {
   margin-block-start: clamp(2rem, 5vw, 3rem);
@@ -307,8 +291,20 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   color: inherit;
   text-decoration-color: var(--accent);
 }
+.publication .ssrn-title { text-decoration: none; }
+.ssrn-title > .paper-title-text {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.ssrn-label {
+  display: inline-block;
+  margin-inline-start: .35rem;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
 .byline,
-.course-meta,
 .project-year {
   color: var(--muted);
   font-size: .9375rem;
@@ -316,15 +312,9 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   line-height: 1.55;
 }
 .byline b { color: var(--ink); font-weight: 650; }
-.publication :is(h2, h3, h4) + p,
-.course-meta { margin-block-start: .25rem; }
-.publication > :is(.byline, .course-meta) + p { margin-block-start: .35rem; }
-.publication > .course-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 .7rem;
-  max-width: none;
-}
+.publication :is(h2, h3, h4) + p { margin-block-start: .25rem; }
+.publication > .byline + p { margin-block-start: .35rem; }
+.content-section > .byline + .publication { margin-block-start: .9rem; }
 .paper-status {
   margin-block-start: .35rem;
   color: var(--ink);
@@ -352,13 +342,6 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
 }
-.course-topics {
-  max-inline-size: var(--reading-width);
-  margin-block-start: .55rem;
-  padding-inline-start: 1.2em;
-  line-height: 1.55;
-}
-.course-topics li + li { margin-block-start: .25rem; }
 .experience-list {
   margin-block: .9rem 0;
   line-height: 1.55;
@@ -372,6 +355,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .experience-list > div + div { border-block-start: 1px solid var(--line); }
 .experience-list dt { font-weight: 650; }
 .experience-list dd { margin: 0; }
+.experience-list dd p + p { margin-block-start: .25rem; }
 .experience-list ul { padding: 0; list-style: none; }
 .experience-list li + li { margin-block-start: .25rem; }
 .entry-date {
