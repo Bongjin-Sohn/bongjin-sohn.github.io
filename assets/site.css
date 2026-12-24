@@ -399,6 +399,28 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: .9375rem;
 }
 
+.conference-event + .conference-event { margin-block-start: 1.15rem; }
+.conference-event h3 {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.conference-event time {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.conference-papers {
+  margin-block-start: .2rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+}
+.conference-papers li + li { margin-block-start: .35rem; }
+.conference-papers a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+}
+.conference-papers a:hover { color: var(--accent-hover); }
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
