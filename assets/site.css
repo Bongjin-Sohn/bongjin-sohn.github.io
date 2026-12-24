@@ -273,6 +273,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-weight: 400;
   line-height: 1.55;
 }
+.byline b { color: var(--ink); font-weight: 650; }
 .publication :is(h2, h3, h4) + p,
 .course-meta { margin-block-start: .25rem; }
 .publication > :is(.byline, .course-meta) + p { margin-block-start: .35rem; }
