@@ -6,7 +6,7 @@
 }
 
 @font-face {
-  font-family: "Source Sans 3";
+  font-family: "Source Sans 3 Bold Italic";
   src: url("fonts/source-sans-3-bold-italic.woff2") format("woff2");
   font-style: italic;
   font-weight: 700;
@@ -279,6 +279,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   width: 2rem;
   margin-bottom: clamp(1rem, 2vw, 1.5rem);
 }
+.about-copy strong em { font-family: "Source Sans 3 Bold Italic", var(--body); }
 .about-copy p + p { margin-top: 1.125rem; }
 
 .page-layout { max-width: 46rem; }
@@ -358,22 +359,22 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   line-height: 1.55;
 }
 .course-topics li + li { margin-block-start: .25rem; }
-.teaching-assignments {
+.experience-list {
   margin-block: .9rem 0;
   line-height: 1.55;
 }
-.teaching-assignments > div {
+.experience-list > div {
   display: grid;
   grid-template-columns: minmax(10.5rem, 1fr) minmax(0, 3fr);
   gap: .3rem 1rem;
   padding-block: .65rem;
 }
-.teaching-assignments > div + div { border-block-start: 1px solid var(--line); }
-.teaching-assignments dt { font-weight: 650; }
-.teaching-assignments dd { margin: 0; }
-.teaching-assignments ul { padding: 0; list-style: none; }
-.teaching-assignments li + li { margin-block-start: .25rem; }
-.course-term {
+.experience-list > div + div { border-block-start: 1px solid var(--line); }
+.experience-list dt { font-weight: 650; }
+.experience-list dd { margin: 0; }
+.experience-list ul { padding: 0; list-style: none; }
+.experience-list li + li { margin-block-start: .25rem; }
+.entry-date {
   display: inline-block;
   margin-inline-start: .35rem;
   color: var(--muted);
@@ -465,7 +466,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 
 @media (max-width: 36rem) {
-  .teaching-assignments > div { grid-template-columns: minmax(0, 1fr); }
+  .experience-list > div { grid-template-columns: minmax(0, 1fr); }
   :is(.project-group h2, .project-item h3) .project-year {
     display: block;
     margin-block-start: .1rem;
