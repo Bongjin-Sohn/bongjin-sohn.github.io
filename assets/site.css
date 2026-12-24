@@ -373,10 +373,17 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: .875em;
   font-weight: 500;
 }
-.publication + :is(.teaching-interests, .teaching-assistant) {
+.publication + :is(.teaching-instructor, .teaching-assistant) {
   margin-block-start: 1.1rem;
   padding-block-start: 1rem;
 }
+.teaching-interest-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.5rem;
+  margin-block-start: .6rem;
+}
+.teaching-interest-groups h4 { font-size: 1rem; }
 .teaching-points {
   max-inline-size: var(--reading-width);
   margin-block-start: .4rem;
@@ -391,7 +398,11 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   margin-block-start: clamp(1.65rem, 2.7vw, 2rem);
   padding-block-start: 1.35rem;
 }
-.teaching-service > h2 { margin-block-end: .4rem; }
+.teaching-service > h2 { margin-block-end: .35rem; }
+.reviewer-role {
+  font-size: 1rem;
+  font-weight: 650;
+}
 .experience-list {
   margin-block: .45rem 0;
   line-height: 1.55;
@@ -403,6 +414,14 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block: .45rem;
 }
 .experience-list > div + div { border-block-start: 1px solid var(--line); }
+.teaching-assistant .experience-list > div { padding-block: .25rem; }
+.teaching-assistant .experience-list > div + div { border-block-start: 0; }
+.teaching-related {
+  margin-block-start: .6rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+}
+.teaching-related > p + p { margin-block-start: .3rem; }
 .experience-list dt { font-weight: 650; }
 .experience-list dd { margin: 0; }
 .experience-list ul { padding: 0; list-style: none; }
@@ -546,7 +565,8 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 
 @media (max-width: 36rem) {
-  .experience-list > div { grid-template-columns: minmax(0, 1fr); }
+  .experience-list > div,
+  .teaching-interest-groups { grid-template-columns: minmax(0, 1fr); }
   :is(.project-group h2, .project-item h3) .project-year {
     display: block;
     margin-block-start: .1rem;
