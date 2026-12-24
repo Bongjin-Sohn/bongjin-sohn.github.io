@@ -347,18 +347,17 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
 }
-.teaching-entry { margin-block-start: .65rem; }
-.teaching-entry + .teaching-entry { margin-block-start: .8rem; }
-.teaching-entry > h4,
-.capstone-support > h4 { font-size: 1.0625rem; }
-.teaching-entry > p,
-.capstone-support > p { max-width: var(--reading-width); }
-.teaching-entry > .byline + p { margin-block-start: .25rem; }
-.capstone-support {
-  margin-block-start: .55rem;
-  padding-block-start: .65rem;
-  border-block-start: 1px solid var(--line);
+.teaching-feature > h3 {
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 1.35rem + 1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.02em;
 }
+.teaching-feature > p + p,
+.teaching-support > p + p { margin-block-start: .45rem; }
+.teaching-feature .byline strong { color: var(--accent); }
+.teaching-support > p { color: var(--muted); }
 .experience-list {
   margin-block: .45rem 0;
   line-height: 1.55;
