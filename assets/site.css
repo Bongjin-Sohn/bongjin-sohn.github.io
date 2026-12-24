@@ -366,6 +366,16 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .teaching-instructor > h4 {
   margin-block-start: .4rem;
   font-size: 1.125rem;
+  text-wrap: balance;
+}
+.teaching-level {
+  color: var(--muted);
+  font-size: .875em;
+  font-weight: 500;
+}
+.publication + :is(.teaching-interests, .teaching-assistant) {
+  margin-block-start: 1.1rem;
+  padding-block-start: 1rem;
 }
 .teaching-points {
   max-inline-size: var(--reading-width);
@@ -378,8 +388,8 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .teaching-points li::marker,
 .teaching-service li::marker { color: var(--accent); }
 .page-layout > .content-section + .teaching-service {
-  margin-block-start: 1.4rem;
-  padding-block-start: 1.1rem;
+  margin-block-start: clamp(1.65rem, 2.7vw, 2rem);
+  padding-block-start: 1.35rem;
 }
 .teaching-service > h2 { margin-block-end: .4rem; }
 .experience-list {
