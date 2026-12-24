@@ -320,7 +320,6 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 .publication :is(h2, h3, h4) + p { margin-block-start: .25rem; }
 .publication > .byline + p { margin-block-start: .35rem; }
-.content-section > .byline + .publication { margin-block-start: .9rem; }
 .paper-status {
   margin-block-start: .35rem;
   color: var(--ink);
@@ -348,20 +347,31 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
 }
+.teaching-entry { margin-block-start: .65rem; }
+.teaching-entry + .teaching-entry { margin-block-start: .8rem; }
+.teaching-entry > h4,
+.capstone-support > h4 { font-size: 1.0625rem; }
+.teaching-entry > p,
+.capstone-support > p { max-width: var(--reading-width); }
+.teaching-entry > .byline + p { margin-block-start: .25rem; }
+.capstone-support {
+  margin-block-start: .55rem;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--line);
+}
 .experience-list {
-  margin-block: .9rem 0;
+  margin-block: .45rem 0;
   line-height: 1.55;
 }
 .experience-list > div {
   display: grid;
-  grid-template-columns: minmax(10.5rem, 1fr) minmax(0, 3fr);
-  gap: .3rem 1rem;
-  padding-block: .65rem;
+  grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 3.65fr);
+  gap: .22rem .85rem;
+  padding-block: .45rem;
 }
 .experience-list > div + div { border-block-start: 1px solid var(--line); }
 .experience-list dt { font-weight: 650; }
 .experience-list dd { margin: 0; }
-.experience-list dd p + p { margin-block-start: .25rem; }
 .experience-list ul { padding: 0; list-style: none; }
 .experience-list li + li { margin-block-start: .25rem; }
 .entry-date {
