@@ -349,6 +349,10 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 .teaching-instructor > h3,
 .teaching-interests > h3,
+.teaching-assistant > h3,
+.teaching-service > h2 { color: var(--accent); }
+.teaching-instructor > h3,
+.teaching-interests > h3,
 .teaching-service > h2 {
   font-family: var(--display);
   font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem);
@@ -363,10 +367,16 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   margin-block-start: .4rem;
   font-size: 1.125rem;
 }
-.teaching-instructor > p + p,
-.teaching-assistant > p + p { margin-block-start: .45rem; }
-.teaching-interests .experience-list > div + div { border-block-start: 0; }
-.teaching-assistant > p { color: var(--muted); }
+.teaching-points {
+  max-inline-size: var(--reading-width);
+  margin-block-start: .4rem;
+  padding-inline-start: 1.15rem;
+  line-height: 1.5;
+}
+.teaching-points li { text-wrap: pretty; }
+.teaching-points li + li { margin-block-start: .2rem; }
+.teaching-points li::marker,
+.teaching-service li::marker { color: var(--accent); }
 .page-layout > .content-section + .teaching-service {
   margin-block-start: 1.4rem;
   padding-block-start: 1.1rem;
@@ -387,6 +397,10 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .experience-list dd { margin: 0; }
 .experience-list ul { padding: 0; list-style: none; }
 .experience-list li + li { margin-block-start: .25rem; }
+.teaching-service .experience-list ul {
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
 .entry-date {
   display: inline-block;
   margin-inline-start: .35rem;
