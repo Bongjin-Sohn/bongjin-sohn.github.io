@@ -212,20 +212,18 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: .875rem;
 }
 .profile-links {
-  display: flex;
-  justify-content: space-between;
-  gap: .18rem;
-  max-inline-size: 17rem;
-  margin-block-start: .1rem;
+  display: grid;
+  justify-items: start;
+  margin-block-start: .3rem;
   padding: 0;
   list-style: none;
-  font-size: .8125rem;
+  font-size: .875rem;
 }
 .profile-links a {
   display: inline-flex;
   align-items: center;
-  gap: .15rem;
-  min-block-size: 2rem;
+  gap: .45rem;
+  min-block-size: 1.7rem;
   white-space: nowrap;
 }
 .profile-icon {
@@ -605,7 +603,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   .profile { max-inline-size: 31rem; }
   .profile > .portrait { display: none; }
   .profile-details { margin-top: 0; }
-  .profile-links a { min-block-size: 2.5rem; }
+  .profile-links a { min-block-size: 2.2rem; }
 }
 
 @media (max-width: 42rem) {
@@ -633,7 +631,6 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 
 @media (max-width: 24rem) {
-  .profile-links { font-size: .75rem; }
   .site-header nav ul { column-gap: .2rem; }
   .site-header nav a {
     font-size: clamp(.8125rem, 3.8vw, .9375rem);
