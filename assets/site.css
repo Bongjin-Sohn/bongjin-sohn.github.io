@@ -267,6 +267,10 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 
 .page-layout { max-width: 46rem; }
 .page-heading { margin-bottom: clamp(1.6rem, 4vw, 2.4rem); }
+.page-heading > p {
+  margin-block-start: clamp(.625rem, 1.2vw, .875rem);
+  line-height: 1.55;
+}
 .page-heading::after { margin-top: 1rem; }
 .content-section > p,
 .publication > p,
