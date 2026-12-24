@@ -347,17 +347,31 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
 }
-.teaching-feature > h3 {
+.teaching-instructor > h3,
+.teaching-interests > h3,
+.teaching-service > h2 {
   font-family: var(--display);
-  font-size: clamp(1.55rem, 1.35rem + 1vw, 2rem);
+  font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.02em;
 }
-.teaching-feature > p + p,
-.teaching-support > p + p { margin-block-start: .45rem; }
-.teaching-feature .byline strong { color: var(--accent); }
-.teaching-support > p { color: var(--muted); }
+.teaching-instructor > h3 {
+  font-size: clamp(1.55rem, 1.35rem + .8vw, 1.85rem);
+}
+.teaching-instructor > h4 {
+  margin-block-start: .4rem;
+  font-size: 1.125rem;
+}
+.teaching-instructor > p + p,
+.teaching-assistant > p + p { margin-block-start: .45rem; }
+.teaching-interests .experience-list > div + div { border-block-start: 0; }
+.teaching-assistant > p { color: var(--muted); }
+.page-layout > .content-section + .teaching-service {
+  margin-block-start: 1.4rem;
+  padding-block-start: 1.1rem;
+}
+.teaching-service > h2 { margin-block-end: .4rem; }
 .experience-list {
   margin-block: .45rem 0;
   line-height: 1.55;
