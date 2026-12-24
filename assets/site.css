@@ -516,6 +516,13 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: clamp(1.4rem, 1.32rem + .4vw, 1.65rem);
   text-wrap: wrap;
 }
+.conference-name {
+  display: inline-block;
+  max-inline-size: calc(100% - .35em);
+  margin-inline-start: .35em;
+  color: var(--muted);
+  font: 400 clamp(.875rem, .83rem + .2vw, 1rem)/1.4 var(--body);
+}
 .conference-event { --year-column: 3rem; }
 .conference-event + .conference-event { margin-block-start: .7rem; }
 .conference-event h3 {
@@ -559,10 +566,17 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: .9375rem;
 }
 .footer-affiliation {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
   font-family: "Pretendard", var(--body);
   font-size: .96875rem;
   font-weight: 600;
   line-height: 1.35;
+}
+.footer-tiger {
+  flex: none;
+  inline-size: 1.2rem;
 }
 .footer-contact {
   display: inline-flex;
