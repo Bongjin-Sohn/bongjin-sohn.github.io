@@ -176,7 +176,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .profile-layout {
   display: grid;
   grid-template-areas: "about profile";
-  grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 23vw, 16rem);
+  grid-template-columns: minmax(0, 1fr) clamp(18.5rem, 27vw, 18.75rem);
   align-items: start;
   gap: clamp(2rem, 6vw, 5rem);
 }
@@ -200,27 +200,62 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .profile-details strong { color: var(--ink); font-weight: 650; }
 .profile-details p + p { margin-top: .75rem; }
 .affiliation-line { display: block; }
+.school-name { font-weight: 600; }
 .affiliation-unit {
   display: inline-block;
   max-inline-size: 100%;
 }
-.profile-location { font-size: .875rem; }
+.profile-location {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .875rem;
+}
 .profile-links {
   display: flex;
   justify-content: space-between;
-  gap: .3rem;
-  max-inline-size: 15rem;
+  gap: .18rem;
+  max-inline-size: 17rem;
   margin-block-start: .1rem;
   padding: 0;
   list-style: none;
-  font-size: .875rem;
+  font-size: .8125rem;
 }
 .profile-links a {
   display: inline-flex;
   align-items: center;
+  gap: .15rem;
   min-block-size: 2rem;
   white-space: nowrap;
 }
+.profile-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: .75rem;
+  block-size: .75rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.location-icon::before {
+  content: "";
+  inline-size: .54rem;
+  block-size: .54rem;
+  border: 2px solid var(--muted);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.email-icon { color: var(--muted); font-size: .86rem; }
+.linkedin-icon,
+.scholar-icon,
+.orcid-icon {
+  color: #fff;
+  background: var(--muted);
+  border-radius: 2px;
+  font-size: .6rem;
+  font-weight: 700;
+}
+.orcid-icon { border-radius: 50%; }
 
 .identity-name {
   display: flex;
@@ -329,6 +364,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   line-height: 1.5;
 }
 .paper-status strong { color: var(--accent); font-weight: 650; }
+.revision-journal { font-weight: 600; }
 .paper-status + .byline { margin-block-start: .25rem; }
 .paper-note {
   display: inline-block;
@@ -525,20 +561,27 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   font-size: .9375rem;
 }
 .footer-affiliation {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
   font-family: "Pretendard", var(--body);
   font-size: .96875rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
+}
+.footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-inline-start: auto;
 }
 .footer-mark {
   flex: none;
   inline-size: 1.25rem;
+  block-size: 1.625rem;
+  /* Show the shield at the left edge of the cover letter's KUBS wordmark. */
+  background: url("kubs-wordmark.gif") -.11rem -.25rem / 7.12rem auto no-repeat;
 }
 
 @media (max-width: 48rem) {
+  .about-line-break { display: none; }
   .profile-layout {
     grid-template-areas:
       "about"
@@ -590,6 +633,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 
 @media (max-width: 24rem) {
+  .profile-links { font-size: .75rem; }
   .site-header nav ul { column-gap: .2rem; }
   .site-header nav a {
     font-size: clamp(.8125rem, 3.8vw, .9375rem);
