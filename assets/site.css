@@ -91,11 +91,11 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   border-block-end: 1px solid var(--line);
 }
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto auto;
   min-height: 4.25rem;
   align-items: center;
-  justify-content: space-between;
-  gap: .45rem 1.5rem;
+  gap: .45rem clamp(.75rem, 2vw, 1.5rem);
   padding-block: .65rem;
 }
 .wordmark {
@@ -131,10 +131,24 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   text-underline-offset: .35em;
 }
 .site-header nav a[aria-current="page"] { text-decoration-thickness: 2px; }
-.site-header .nav-cv {
-  color: var(--accent);
+.nav-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  min-block-size: 2.5rem;
+  padding-inline: .8rem;
+  border-radius: .25rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: .9375rem;
   font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
 }
+.nav-cv:hover { background: var(--accent-hover); color: #fff; }
+.nav-cv span { font-size: .875em; font-weight: 500; }
 
 .profile-layout,
 .page-layout {
@@ -220,13 +234,19 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   align-items: baseline;
   gap: .25rem .85rem;
 }
-.identity-name h1 { min-width: 0; font-weight: 500; }
-.identity-portrait { display: none; }
-.name-ko {
-  color: var(--muted);
-  font-family: "Malgun Gothic", "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
-  font-size: 1.0625rem;
+.identity-name h1 {
+  min-width: 0;
+  font-family: Georgia, var(--display);
+  font-weight: 400;
 }
+.identity-portrait { display: none; }
+.name-ko,
+.journal-ko {
+  font-family: "Malgun Gothic", "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+.name-ko { color: var(--muted); font-size: 1.0625rem; }
+.journal-ko,
+.citation-details { white-space: nowrap; }
 .about-copy {
   max-width: 66ch;
   margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
@@ -253,6 +273,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 .project-item > p {
   max-width: var(--reading-width);
 }
+.publication > .journal-citation { max-width: none; }
 .page-layout > .content-section + .content-section,
 .page-layout > .project-group + .project-group {
   margin-block-start: clamp(2rem, 5vw, 3rem);
@@ -354,7 +375,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 .footer-mark {
   flex: none;
-  inline-size: .9375rem;
+  inline-size: 1.125rem;
 }
 
 @media (max-width: 48rem) {
@@ -386,11 +407,11 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 
 @media (max-width: 42rem) {
   .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
     min-height: auto;
-    flex-direction: column;
-    align-items: flex-start;
   }
-  .header-inner nav { width: 100%; }
+  .header-inner nav { grid-column: 1 / -1; }
+  .header-inner .nav-cv { grid-area: 1 / 2; }
   .site-header nav ul {
     max-width: 24rem;
     justify-content: space-between;
@@ -407,6 +428,6 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
 }
 
 @media (max-width: 22rem) {
-  .site-header nav ul { column-gap: .3rem; }
-  .site-header nav a { font-size: .875rem; }
+  .site-header nav ul { column-gap: .2rem; }
+  .site-header nav a { font-size: .8125rem; white-space: nowrap; }
 }
