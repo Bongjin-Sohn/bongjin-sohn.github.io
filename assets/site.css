@@ -347,21 +347,25 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
 }
-.teaching-instructor > h3,
-.teaching-interests > h3,
-.teaching-assistant > h3,
-.teaching-service > h2 { color: var(--accent); }
-.teaching-instructor > h3,
-.teaching-interests > h3,
-.teaching-service > h2 {
-  font-family: var(--display);
+.content-section > .teaching-section-title {
+  margin-block-end: .9rem;
+  padding: .47rem .75rem .52rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
   font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem);
+  font-weight: 650;
+}
+.teaching-instructor > h3,
+.teaching-interests > h3 {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.17rem + .55vw, 1.55rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.02em;
 }
 .teaching-instructor > h3 {
-  font-size: clamp(1.55rem, 1.35rem + .8vw, 1.85rem);
+  font-size: clamp(1.4rem, 1.25rem + .65vw, 1.7rem);
 }
 .teaching-instructor > h4 {
   margin-block-start: .4rem;
@@ -384,6 +388,12 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   margin-block-start: .6rem;
 }
 .teaching-interest-groups h4 { font-size: 1rem; }
+.course-background {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
 .teaching-points {
   max-inline-size: var(--reading-width);
   margin-block-start: .4rem;
@@ -398,7 +408,6 @@ h3, h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-wrap: pre
   margin-block-start: clamp(1.65rem, 2.7vw, 2rem);
   padding-block-start: 1.35rem;
 }
-.teaching-service > h2 { margin-block-end: .35rem; }
 .reviewer-role {
   font-size: 1rem;
   font-weight: 650;
